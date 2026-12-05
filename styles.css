@@ -1118,6 +1118,7 @@ body.join-open { overflow: hidden; }
 .join-head p { margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.6; }
 
 .join-form { display: grid; gap: 16px; }
+.join-form[hidden] { display: none; }
 
 .join-field { display: grid; gap: 7px; border: 0; padding: 0; margin: 0; }
 .join-field > label,
@@ -1236,6 +1237,7 @@ body.join-open { overflow: hidden; }
 .join-alt-mail a:hover { text-decoration: underline; }
 
 .join-done { text-align: center; padding: 8px 4px 2px; }
+.join-done[hidden] { display: none; }
 .join-done h2 { margin: 14px 0 8px; font-size: 1.5rem; letter-spacing: -0.03em; }
 .join-done p { margin: 0 0 6px; color: var(--muted); font-size: 0.94rem; line-height: 1.6; }
 .join-done-mail {
