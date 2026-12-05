@@ -1,25 +1,34 @@
 /* PINK NEST — in-page early-access waitlist form.
-   Posts to FormSubmit (formsubmit.co, alias key instead of the raw email so
-   the address cannot be scraped from the page), which relays each request to
-   the Hyperpink inbox. Submissions are therefore stored in that mailbox;
-   the page only shows success after the endpoint confirms it. */
+
+   Delivery: the form posts to FormSubmit (formsubmit.co) using the alias key
+   instead of the raw address, so the inbox cannot be scraped from the page.
+   FormSubmit relays every request to the Hyperpink inbox, where the waitlist
+   is stored.
+
+   Confirmation: the POST is aimed at a hidden frame and FormSubmit is told to
+   redirect back to sent.html on our own origin. Only when that same-origin
+   page actually loads does the dialog switch to the thank-you state, so a
+   request that never reached the service is never reported as saved. */
 (function () {
   "use strict";
 
-  var ENDPOINT = "https://formsubmit.co/ajax/77cc3341bce969b0726460e63e513054";
+  var SENT_PATH = "/pink-nest/sent.html";
   var FALLBACK_MAIL = "mailto:viki77788@gmail.com?subject=PINK%20NEST%20early%20access";
 
   var modal = document.getElementById("join-modal");
   var form = document.getElementById("join-form");
+  var sink = document.getElementById("join-sink");
   var done = document.getElementById("join-done");
   var errBox = document.getElementById("join-error");
   var submitBtn = document.getElementById("join-submit");
   var doneMail = document.getElementById("join-done-mail");
   var nameField = document.getElementById("jf-name");
   var emailField = document.getElementById("jf-email");
-  if (!modal || !form) return;
+  var taskField = document.getElementById("jf-task");
+  if (!modal || !form || !sink) return;
 
   var lastFocus = null;
+  var waiting = false;
 
   var T = {
     send: { ko: "대기 명단에 올리기", en: "Send my request" },
@@ -41,11 +50,8 @@
     lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.classList.add("join-open");
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      /* no animation concerns */
-    }
     window.setTimeout(function () {
-      if (nameField) nameField.focus();
+      if (nameField && !form.hidden) nameField.focus();
     }, 40);
   }
 
@@ -53,8 +59,9 @@
     modal.hidden = true;
     document.body.classList.remove("join-open");
     if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
-    var url = location.pathname + location.search;
-    if (location.hash === "#join") history.replaceState(null, "", url);
+    if (location.hash === "#join") {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
   }
 
   document.addEventListener("click", function (e) {
@@ -96,8 +103,9 @@
     }
   });
 
-  function showError(html) {
-    errBox.innerHTML = html;
+  function showError() {
+    errBox.innerHTML =
+      T.failed[lang()] + '<a href="' + FALLBACK_MAIL + '">viki77788@gmail.com</a>' + T.afterMail[lang()];
     errBox.hidden = false;
   }
 
@@ -113,12 +121,29 @@
     if (label) label.textContent = T[on ? "sending" : "send"][lang()];
   }
 
-  function done(email) {
+  function showDone(email) {
+    waiting = false;
+    clearError();
+    busy(false);
     form.hidden = true;
     done.hidden = false;
     doneMail.textContent = email;
-    var back = done.querySelector("[data-join-close]");
-    if (back) back.focus();
+  }
+
+  function sinkLanded() {
+    /* readable only once the frame sits on our own origin (sent.html) */
+    try {
+      var url = sink.contentWindow.location.href;
+      return url.indexOf("sent.html") !== -1;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  if (sink.addEventListener) {
+    sink.addEventListener("load", function () {
+      if (waiting && sinkLanded()) showDone(emailField.value.trim());
+    });
   }
 
   form.addEventListener("submit", function (e) {
@@ -134,68 +159,46 @@
     if (!name) {
       nameField.setAttribute("aria-invalid", "true");
       nameField.focus();
-      showError(T.invalidName[lang()]);
+      errBox.textContent = T.invalidName[lang()];
+      errBox.hidden = false;
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       emailField.setAttribute("aria-invalid", "true");
       emailField.focus();
-      showError(T.invalidEmail[lang()]);
+      errBox.textContent = T.invalidEmail[lang()];
+      errBox.hidden = false;
+      return;
+    }
+    if (form.querySelector('[name="_honey"]').value) return; /* bot */
+
+    /* deliver FormSubmit the current values it needs */
+    var subject = form.querySelector('[name="_subject"]');
+    if (subject) subject.value = "PINK NEST 베타 대기 신청 — " + name;
+    var reply = document.getElementById("jf-replyto");
+    if (reply) reply.value = email;
+    var langField = document.getElementById("jf-lang");
+    if (langField) langField.value = lang();
+    var pageField = form.querySelector('[name="page"]');
+    if (pageField) pageField.value = location.href;
+
+    if (!navigator.onLine) {
+      showError();
       return;
     }
 
-    if (form.querySelector('[name="_honey"]').value) return; /* bot */
-
-    var tools = Array.prototype.map
-      .call(form.querySelectorAll('input[name="ai"]:checked'), function (el) {
-        return el.value;
-      })
-      .join(", ");
-
-    var payload = {
-      _subject: "PINK NEST 베타 대기 신청 — " + name,
-      _template: "table",
-      _captcha: "false",
-      _replyto: email,
-      name: name,
-      email: email,
-      ai_tools: tools || "(not answered)",
-      first_task: (document.getElementById("jf-task").value || "").trim() || "(not answered)",
-      language: lang(),
-      page: location.href
-    };
-
     busy(true);
+    waiting = true;
 
-    var timer = window.setTimeout(function () {
+    window.setTimeout(function () {
+      if (!waiting) return;
+      waiting = false;
       busy(false);
-      showError(T.failed[lang()] + '<a href="' + FALLBACK_MAIL + '">viki77788@gmail.com</a>' + T.afterMail[lang()]);
-    }, 20000);
+      showError();
+    }, 25000);
 
-    fetch(ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload)
-    })
-      .then(function (res) {
-        return res.json().catch(function () {
-          throw new Error("bad-response");
-        });
-      })
-      .then(function (json) {
-        window.clearTimeout(timer);
-        busy(false);
-        if (json && String(json.success) === "true") {
-          done(email);
-          return;
-        }
-        throw new Error((json && json.message) || "rejected");
-      })
-      .catch(function () {
-        window.clearTimeout(timer);
-        busy(false);
-        showError(T.failed[lang()] + '<a href="' + FALLBACK_MAIL + '">viki77788@gmail.com</a>' + T.afterMail[lang()]);
-      });
+    /* native submit so this handler does not run again */
+    HTMLFormElement.prototype.submit.call(form);
   });
 
   /* deep link: /?join or /#join opens the form */
