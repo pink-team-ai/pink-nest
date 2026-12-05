@@ -1,5 +1,9 @@
 # PINK NEST — All My AI, One Home.
 
+![PINK NEST product site](docs/preview.png)
+
+**Live:** https://pink-team-ai.github.io/pink-nest/
+
 One-page product site for **PINK NEST**, the multi-agent AI collaboration and
 orchestration workspace built by **Hyperpink Inc. (주식회사 하이퍼핑크)**.
 
