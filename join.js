@@ -128,6 +128,8 @@
     form.hidden = true;
     done.hidden = false;
     doneMail.textContent = email;
+    var card = modal.querySelector(".join-dialog");
+    if (card) card.classList.add("is-done");
   }
 
   function sinkLanded() {

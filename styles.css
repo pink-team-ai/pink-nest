@@ -1238,6 +1238,8 @@ body.join-open { overflow: hidden; }
 
 .join-done { text-align: center; padding: 8px 4px 2px; }
 .join-done[hidden] { display: none; }
+.join-dialog.is-done .join-head { display: none; }
+.join-dialog.is-done { padding-top: 46px; }
 .join-done h2 { margin: 14px 0 8px; font-size: 1.5rem; letter-spacing: -0.03em; }
 .join-done p { margin: 0 0 6px; color: var(--muted); font-size: 0.94rem; line-height: 1.6; }
 .join-done-mail {
