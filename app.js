@@ -22,6 +22,7 @@
   };
 
   var textNodes = Array.prototype.slice.call(document.querySelectorAll("[data-en]"));
+  var phNodes = Array.prototype.slice.call(document.querySelectorAll("[data-ph-en], [data-ph-ko]"));
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".lang button"));
   var metaDesc = document.querySelector('meta[name="description"]');
 
@@ -31,6 +32,11 @@
     textNodes.forEach(function (el) {
       var value = el.getAttribute("data-" + lang);
       if (value !== null) el.innerHTML = value;
+    });
+
+    phNodes.forEach(function (el) {
+      var ph = el.getAttribute("data-ph-" + lang);
+      if (ph !== null) el.setAttribute("placeholder", ph);
     });
 
     root.setAttribute("lang", lang === "ko" ? "ko" : "en");
@@ -58,7 +64,7 @@
   } catch (e) {
     /* ignore */
   }
-  if (initial !== "en") apply(initial, false);
+  apply(initial, false);
 
   buttons.forEach(function (b) {
     b.addEventListener("click", function () {

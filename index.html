@@ -54,8 +54,8 @@
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="ko" aria-pressed="false">KR</button>
       </div>
-      <a class="btn btn-primary btn-sm btn-header" href="mailto:viki77788@gmail.com?subject=PINK%20NEST%20early%20access"
-         data-en="Request early access" data-ko="얼리 액세스 신청">Request early access</a>
+      <button type="button" class="btn btn-primary btn-sm btn-header" data-join-open
+         data-en="Request early access" data-ko="얼리 액세스 신청">Request early access</button>
     </div>
   </div>
 </header>
@@ -77,8 +77,8 @@
            data-ko="PINK NEST는 여러 AI를 한 공간에서 지휘하고 협업시키는 멀티 에이전트 워크스페이스입니다. Claude, GPT, Gemini와 직접 만든 에이전트가 역할을 나눠 일하고, 공유 메모리로 맥락을 잇고, 밖으로 나가는 일은 반드시 사람의 승인을 거칩니다.">PINK NEST is a multi-agent collaboration and orchestration workspace: Claude, GPT, Gemini and the agents you build yourself work in one room — with clear roles, shared memory, and a human approval before anything leaves the nest.</p>
 
         <div class="hero-cta">
-          <a class="btn btn-primary" href="mailto:viki77788@gmail.com?subject=PINK%20NEST%20early%20access"
-             data-en="Request early access" data-ko="얼리 액세스 신청">Request early access</a>
+          <button type="button" class="btn btn-primary" data-join-open
+             data-en="Request early access" data-ko="얼리 액세스 신청">Request early access</button>
           <a class="btn btn-ghost" href="#how" data-en="See how it works" data-ko="작동 방식 보기">See how it works</a>
         </div>
 
@@ -439,7 +439,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Web and mobile access" data-ko="웹·모바일 접속">Web and mobile access</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Community support" data-ko="커뮤니티 지원">Community support</span></li>
           </ul>
-          <a class="btn btn-ghost btn-block" href="mailto:viki77788@gmail.com?subject=PINK%20NEST%20-%20Starter%20access" data-en="Start free" data-ko="무료로 시작">Start free</a>
+          <button type="button" class="btn btn-ghost btn-block" data-join-open data-en="Start free" data-ko="무료로 시작">Start free</button>
         </div>
 
         <div class="plan featured reveal">
@@ -453,7 +453,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Approval policies and audit export" data-ko="승인 정책과 감사 로그 내보내기">Approval policies and audit export</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Email support" data-ko="이메일 지원">Email support</span></li>
           </ul>
-          <a class="btn btn-primary btn-block" href="mailto:viki77788@gmail.com?subject=PINK%20NEST%20waitlist" data-en="Join the waitlist" data-ko="대기 명단 신청">Join the waitlist</a>
+          <button type="button" class="btn btn-primary btn-block" data-join-open data-en="Join the waitlist" data-ko="대기 명단 신청">Join the waitlist</button>
         </div>
 
         <div class="plan reveal">
@@ -529,7 +529,7 @@
         <h2 data-en="Give your AI a home." data-ko="AI에게 집을 만들어 주세요.">Give your AI a home.</h2>
         <p data-en="We are onboarding a small number of teams in early access. Tell us what you would automate first, and we will show you the room we would build for it."
            data-ko="얼리 액세스로 소수 팀을 받고 있습니다. 무엇부터 자동화하고 싶은지 알려 주시면, 그 일에 맞는 방을 보여 드리겠습니다.">We are onboarding a small number of teams in early access. Tell us what you would automate first, and we will show you the room we would build for it.</p>
-        <a class="btn" href="mailto:viki77788@gmail.com?subject=PINK%20NEST%20early%20access" data-en="Request early access" data-ko="얼리 액세스 신청">Request early access</a>
+        <button type="button" class="btn" data-join-open data-en="Request early access" data-ko="얼리 액세스 신청">Request early access</button>
       </div>
     </div>
   </section>
@@ -582,6 +582,83 @@
   </div>
 </footer>
 
+<div class="join-modal" id="join-modal" hidden>
+  <div class="join-backdrop" data-join-close></div>
+  <div class="join-dialog" role="dialog" aria-modal="true" aria-labelledby="join-title">
+    <button type="button" class="join-close" data-join-close aria-label="Close / 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+
+    <div class="join-head">
+      <span class="kicker" data-en="Early access" data-ko="얼리 액세스">Early access</span>
+      <h2 id="join-title" data-en="Join the waitlist" data-ko="대기 명단 신청">Join the waitlist</h2>
+      <p data-en="We are onboarding a few teams at a time. Leave your email and we send your invite link when a seat opens — no card, no call."
+         data-ko="소수 팀만 순서대로 들이고 있습니다. 이메일을 남겨 주시면 자리가 열릴 때 초대 링크를 보내 드립니다. 카드도, 전화도 필요 없습니다.">We are onboarding a few teams at a time. Leave your email and we send your invite link when a seat opens — no card, no call.</p>
+    </div>
+
+    <form class="join-form" id="join-form" method="POST" action="https://formsubmit.co/viki77788@gmail.com" novalidate>
+      <div class="join-field">
+        <label for="jf-name" data-en="Name or nickname" data-ko="이름 또는 닉네임">Name or nickname</label>
+        <input id="jf-name" name="name" type="text" maxlength="40" autocomplete="name" required
+               data-ph-en="How we should call you" data-ph-ko="불러 드릴 이름">
+      </div>
+
+      <div class="join-field">
+        <label for="jf-email" data-en="Email" data-ko="이메일">Email</label>
+        <input id="jf-email" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required
+               data-ph-en="Where we send the invite link" data-ph-ko="초대 링크를 받으실 주소">
+      </div>
+
+      <fieldset class="join-field">
+        <legend data-en="AI tools you use" data-ko="주로 쓰시는 AI 도구">AI tools you use</legend>
+        <div class="join-chips">
+          <label class="chip"><input type="checkbox" name="ai" value="Claude"><span>Claude</span></label>
+          <label class="chip"><input type="checkbox" name="ai" value="ChatGPT"><span>ChatGPT</span></label>
+          <label class="chip"><input type="checkbox" name="ai" value="Gemini"><span>Gemini</span></label>
+          <label class="chip"><input type="checkbox" name="ai" value="기타 / Other"><span data-en="Other" data-ko="기타">Other</span></label>
+        </div>
+      </fieldset>
+
+      <div class="join-field">
+        <label for="jf-task">
+          <span data-en="What you would automate first" data-ko="가장 먼저 자동화하고 싶은 일">What you would automate first</span>
+          <em data-en="optional" data-ko="선택">optional</em>
+        </label>
+        <textarea id="jf-task" name="first_task" rows="3" maxlength="500"
+                  data-ph-en="e.g. weekly reports, customer replies, sourcing" data-ph-ko="예: 주간 보고서, 고객 응대, 상품 소싱"></textarea>
+      </div>
+
+      <div class="join-honey" aria-hidden="true">
+        <label for="jf-honey">Leave this empty</label>
+        <input id="jf-honey" name="_honey" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <p class="join-note" data-en="We use this only to send your early-access invite. No newsletter, no sharing."
+         data-ko="입력하신 내용은 얼리 액세스 초대 안내에만 쓰고, 홍보 메일을 따로 보내거나 다른 곳에 넘기지 않습니다.">We use this only to send your early-access invite. No newsletter, no sharing.</p>
+
+      <p class="join-error" id="join-error" role="alert" hidden></p>
+
+      <button type="submit" class="btn btn-primary btn-block" id="join-submit">
+        <span data-en="Send my request" data-ko="대기 명단에 올리기">Send my request</span>
+      </button>
+      <p class="join-alt" data-en="Prefer email?" data-ko="메일이 편하시면">Prefer email?</p>
+      <p class="join-alt-mail"><a href="mailto:viki77788@gmail.com?subject=PINK%20NEST%20early%20access">viki77788@gmail.com</a></p>
+    </form>
+
+    <div class="join-done" id="join-done" hidden>
+      <div class="join-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h2 data-en="You are on the list." data-ko="명단에 올랐습니다.">You are on the list.</h2>
+      <p data-en="We saved your request and will send the invite link to" data-ko="신청 내용을 접수했습니다. 초대 링크는 아래 주소로 보내 드립니다.">We saved your request and will send the invite link to</p>
+      <p class="join-done-mail" id="join-done-mail"></p>
+      <p class="join-done-sub" data-en="Early-access seats open in order. If you need to change anything, just reply to the mail we send." data-ko="자리는 신청 순서대로 열립니다. 내용을 바꾸고 싶으시면 저희가 보내는 메일에 회신해 주세요.">Early-access seats open in order. If you need to change anything, just reply to the mail we send.</p>
+      <button type="button" class="btn btn-ghost btn-block" data-join-close data-en="Close" data-ko="닫기">Close</button>
+    </div>
+  </div>
+</div>
+
 <script src="app.js"></script>
+<script src="join.js"></script>
 </body>
 </html>
