@@ -1,11 +1,12 @@
 /* PINK NEST — in-page early-access waitlist form.
-   Posts to FormSubmit (formsubmit.co), which relays each request to
-   viki77788@gmail.com. Submissions are therefore stored in that inbox;
+   Posts to FormSubmit (formsubmit.co, alias key instead of the raw email so
+   the address cannot be scraped from the page), which relays each request to
+   the Hyperpink inbox. Submissions are therefore stored in that mailbox;
    the page only shows success after the endpoint confirms it. */
 (function () {
   "use strict";
 
-  var ENDPOINT = "https://formsubmit.co/ajax/viki77788@gmail.com";
+  var ENDPOINT = "https://formsubmit.co/ajax/77cc3341bce969b0726460e63e513054";
   var FALLBACK_MAIL = "mailto:viki77788@gmail.com?subject=PINK%20NEST%20early%20access";
 
   var modal = document.getElementById("join-modal");
