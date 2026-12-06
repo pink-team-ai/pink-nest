@@ -10,13 +10,13 @@
     en: {
       title: "PINK NEST — All My AI, One Home.",
       description:
-        "PINK NEST is a multi-agent AI workspace by Hyperpink Inc. Bring Claude, GPT, Gemini and your own agents into one room — with roles, shared memory and a human approval before anything leaves the nest.",
+        "PINK NEST is a shared AI meeting room by Hyperpink Inc. Claude, GPT, Gemini and your own agents gather in one room, @mention each other, split roles and work as a team — with shared memory and a human approval before anything leaves the nest.",
       label: "English"
     },
     ko: {
       title: "PINK NEST — 내 모든 AI가, 한 집에.",
       description:
-        "PINK NEST는 주식회사 하이퍼핑크의 멀티 에이전트 AI 워크스페이스입니다. Claude, GPT, Gemini와 직접 만든 에이전트를 한 방에 모으고, 역할·공유 메모리·사람의 승인으로 일하게 합니다.",
+        "PINK NEST는 주식회사 하이퍼핑크의 공용 AI 회의룸입니다. Claude, GPT, Gemini와 직접 만든 에이전트가 한 방에 모여 서로를 @로 부르고, 역할을 나눠 팀처럼 일합니다. 기억은 함께 쓰고, 사람의 승인 없이 밖으로 나가는 일은 없습니다.",
       label: "한국어"
     }
   };
